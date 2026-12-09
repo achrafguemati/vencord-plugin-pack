@@ -1,5 +1,6 @@
 {
     "vencordDir": "Vencord",
+    "vencordVersion": "1.15.22",
     "userplugins": [
         {
             "name": "fakeDeafen",
@@ -7,7 +8,8 @@
         },
         {
             "name": "questify",
-            "repo": "https://github.com/EtorixDev/questify"
+            "repo": "https://github.com/EtorixDev/questify",
+            "patch": "patches/questify-vencord-compat.patch"
         }
     ],
     "builtin": [

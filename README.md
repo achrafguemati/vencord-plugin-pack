@@ -1,6 +1,6 @@
 # Vencord Plugin Pack
 
-A small toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus a compatibility patch for [Questify](https://github.com/EtorixDev/questify).
+A small, reproducible toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus an automatically applied compatibility patch for [Questify](https://github.com/EtorixDev/questify).
 
 Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Windows.
 
@@ -16,7 +16,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 | Experiments | built-in | Vencord |
 | MessageLogger | built-in | Vencord |
 
-- **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, optional mic auto-mute, and a right-click options menu.
+- **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, mic auto-mute that works outside voice channels, a right-click options menu, and a reconnect-safe voice-state patch.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
@@ -30,22 +30,22 @@ Requirements: Git, Node.js 18+, pnpm, Discord stable installed.
 ```powershell
 # 1. Get Vencord next to this repo
 git clone https://github.com/Vendicated/Vencord.git
-
-# 2. Install dependencies and build
 cd Vencord
 corepack enable
 pnpm install
-pnpm build
-
-# 3. Close Discord, then inject Vencord
-pnpm inject
+cd ..
 ```
 
-Then, from this repo's root:
+```powershell
+# 2. Install the userplugins from plugins.json and build Vencord
+#    (this also applies the Questify compatibility patch)
+.\tools\sync-plugins.ps1 -Build
+```
 
 ```powershell
-# 4. Install userplugins from plugins.json and rebuild
-.\tools\sync-plugins.ps1 -Build
+# 3. Close Discord, then inject Vencord
+cd Vencord
+pnpm inject
 ```
 
 Start Discord and enable the plugins. If your Vencord checkout lives somewhere else, edit `vencordDir` in `plugins.json`.
@@ -53,13 +53,13 @@ Start Discord and enable the plugins. If your Vencord checkout lives somewhere e
 ## Tooling
 
 ```powershell
-# Show what is installed / missing / built
+# Show what is installed, patched, built, or missing
 .\tools\check-plugins.ps1
 
-# Install anything missing from plugins.json, then rebuild
+# Install anything missing, repair missing patches, then rebuild
 .\tools\sync-plugins.ps1 -Build
 
-# Reinstall one plugin from upstream (overwrites local edits)
+# Reinstall one plugin from upstream (overwrites local edits, reapplies its patch)
 .\tools\sync-plugins.ps1 -Only questify -Update -Build
 
 # Add a new plugin from GitHub (repo root, or -Subdir)
@@ -77,14 +77,31 @@ After a build, fully close and reopen Discord.
 3. `settings/restartTracking.ts` — reads `restartNeeded` through a cast (missing from this Vencord's setting type).
 4. `utils/audio.ts` — removed the second argument to `findLazy` (this Vencord only accepts the predicate).
 
-Apply it from the plugin directory:
+`sync-plugins.ps1` applies the patch automatically on install and update, and repairs an existing unpatched checkout. To apply it by hand:
 
 ```powershell
 cd Vencord\src\userplugins\questify
 git apply ..\..\..\..\patches\questify-vencord-compat.patch
 ```
 
-`sync-plugins.ps1 -Update` overwrites local plugin files, so reapply the patch after updating Questify.
+## Project layout
+
+```
+plugins.json                 plugin manifest (repos, patches, built-ins, planned)
+tools/sync-plugins.ps1       install/update userplugins, apply patches, build
+tools/check-plugins.ps1      health report: installed / patched / built
+tools/add-plugin.ps1         add a plugin to the manifest and install it
+patches/                     compatibility patches
+Vencord/                     local Vencord checkout (gitignored)
+```
+
+## Troubleshooting
+
+- **A plugin is missing from Discord** — run `.\tools\check-plugins.ps1`, then `.\tools\sync-plugins.ps1 -Build` and restart Discord. Make sure the plugin is enabled in Vencord settings.
+- **FakeDeafen button is missing** — enable "Show the FakeDeafen button" in its settings and restart Discord. The `Ctrl+Shift+Q` keybind works independently.
+- **Questify build errors after updating** — `sync-plugins.ps1 -Update` reapplies the patch; if the patch no longer applies, upstream changed and the patch needs updating.
+- **Discord updated and Vencord stopped loading** — rebuild and reinject: `.\tools\sync-plugins.ps1 -Build`, then `cd Vencord; pnpm inject`.
+- **`pnpm` is not recognized** — run `corepack enable` once, then retry.
 
 ## Planned
 
