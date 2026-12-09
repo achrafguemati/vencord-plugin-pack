@@ -43,6 +43,7 @@ Advanced: add `-NoInject` to skip injection, or `-VencordDir <path>` to use an e
 | FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) |
 | Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
 | SoundboardToVoice | userplugin | [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) |
+| ViewerStream | userplugin | [achrafguemati/ViewerStream](https://github.com/achrafguemati/ViewerStream) |
 | FakeNitro | built-in | Vencord |
 | FakeProfileThemes | built-in | Vencord |
 | AlwaysTrust | built-in | Vencord |
@@ -52,6 +53,7 @@ Advanced: add `-NoInject` to skip injection, or `-VencordDir <path>` to use an e
 - **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, mic auto-mute that works outside voice channels, a right-click options menu, and a reconnect-safe voice-state patch.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
 - **SoundboardToVoice** - plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. This version is updated for the current Discord build, removes synced usage tracking, caches decoded audio, hides the picker's Nitro padlocks and upsell banner, and improves error handling. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
+- **ViewerStream** — choose which stream qualities you allow, fall back automatically on a bad connection, boost stream audio above 100%, and stop Discord from ducking it when other people speak.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
 

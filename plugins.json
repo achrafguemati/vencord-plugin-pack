@@ -14,6 +14,11 @@
         {
             "name": "soundboardToVoice",
             "repo": "https://github.com/achrafguemati/SoundboardToVoice"
+        },
+        {
+            "name": "viewerStream",
+            "repo": "https://github.com/achrafguemati/ViewerStream",
+            "subdir": "viewerStream"
         }
     ],
     "builtin": [
