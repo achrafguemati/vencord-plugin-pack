@@ -1,6 +1,6 @@
 # Vencord Plugin Pack
 
-A small, reproducible toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus an automatically applied compatibility patch for [Questify](https://github.com/EtorixDev/questify) and a maintained, hardened fork of [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice).
+A small, reproducible toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus an automatically applied compatibility patch for [Questify](https://github.com/EtorixDev/questify) and a maintained, hardened version of [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice).
 
 Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Windows.
 
@@ -10,7 +10,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 |---|---|---|
 | FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) (based on hyyven) |
 | Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
-| SoundboardToVoice | userplugin | [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) (fork of Nanda070) |
+| SoundboardToVoice | userplugin | [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) (based on Nanda070) |
 | FakeNitro | built-in | Vencord |
 | FakeProfileThemes | built-in | Vencord |
 | AlwaysTrust | built-in | Vencord |
@@ -19,7 +19,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 - **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, mic auto-mute that works outside voice channels, a right-click options menu, and a reconnect-safe voice-state patch.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
-- **SoundboardToVoice** — plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. This fork is updated for the current Discord build, removes synced usage tracking, caches decoded audio, and improves error handling. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
+- **SoundboardToVoice** - plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. This version is updated for the current Discord build, removes synced usage tracking, caches decoded audio, and improves error handling. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
 
@@ -86,9 +86,9 @@ cd Vencord\src\userplugins\questify
 git apply ..\..\..\..\patches\questify-vencord-compat.patch
 ```
 
-## SoundboardToVoice fork
+## SoundboardToVoice
 
-The pack installs [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice), a maintained fork of Nandak070's plugin. The fork contains the current Discord compatibility fixes, so no patch is applied on install:
+The pack installs [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice), a standalone version of Nandak070's plugin. It contains the current Discord compatibility fixes, so no patch is applied on install:
 
 1. `patches.ts` — `fetchDave` matches the current minified helper so DAVE encryption is still loaded on the WebRTC engine.
 2. `patches.ts` — `canUseSoundboardEverywhere` targets the new standalone minified function for the Nitro unlock.
@@ -102,7 +102,7 @@ cd Vencord\src\userplugins\soundboardToVoice
 node tools\check-patches.mjs
 ```
 
-The fork's README documents how the audio path works and the remaining detection limits: it never calls Discord's soundboard send endpoints or sends messages, and what other users receive is normal outgoing microphone audio. Vencord itself is still detectable in general.
+The plugin's README documents how the audio path works and the remaining detection limits: it never calls Discord's soundboard send endpoints or sends messages, and what other users receive is normal outgoing microphone audio. Vencord itself is still detectable in general.
 
 ## Project layout
 
@@ -133,7 +133,7 @@ Vencord/                     local Vencord checkout (gitignored)
 
 - Questify's auto-completion can modify how Quest progress is reported. Discord has warned users about this; only enable the automation you are comfortable with.
 - FakeDeafen and FakeNitro change what other users see (deafen state, Nitro perks). Use them at your own risk.
-- SoundboardToVoice sends sounds as your microphone audio and switches the desktop voice engine. Others hear the sound as you; server rules about soundboards still apply. Its fork avoids soundboard API calls and usage tracking, but no client mod can guarantee it will never be detected.
+- SoundboardToVoice sends sounds as your microphone audio and switches the desktop voice engine. Others hear the sound as you; server rules about soundboards still apply. Its audio path avoids soundboard API calls and usage tracking, but no client mod can guarantee it will never be detected.
 - Vencord is a third-party modification; a Discord update can break plugins until the bundle is rebuilt.
 - This project is not affiliated with Discord, Vencord, or the plugin authors.
 
@@ -141,7 +141,7 @@ Vencord/                     local Vencord checkout (gitignored)
 
 - [Vencord](https://github.com/Vendicated/Vencord) — GPL-3.0.
 - [Questify](https://github.com/EtorixDev/questify) by EtorixDev — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
-- [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) — maintained fork of [Nanda070/SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice) by Nandak070 — GPL-3.0-or-later.
-- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven — original plugin; no license file upstream. The improved fork is at [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) and is fetched by the sync script, not redistributed here.
+- [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) — based on [Nanda070/SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice) by Nandak070 — GPL-3.0-or-later.
+- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven - original plugin; no license file upstream. The improved version is at [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) and is fetched by the sync script, not redistributed here.
 
 This repository is licensed under GPL-3.0; see [LICENSE](LICENSE).
