@@ -1,8 +1,12 @@
+param(
+    [string]$VencordDir = ""
+)
+
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content (Join-Path $root "plugins.json") -Raw | ConvertFrom-Json
-$vencord = Join-Path $root $manifest.vencordDir
+$vencord = if ($VencordDir) { $VencordDir } else { Join-Path $root $manifest.vencordDir }
 $rendererPath = Join-Path $vencord "dist\renderer.js"
 $renderer = if (Test-Path $rendererPath) { Get-Content $rendererPath -Raw } else { "" }
 
