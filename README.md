@@ -10,11 +10,18 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 Click the button to download `install.bat`. You do not need to download a ZIP or extract anything.
 
-### Questify only
+### Per-plugin installers
 
-[![Download install-questify.bat](https://img.shields.io/badge/Download-install--questify.bat-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/releases/download/installer/install-questify.bat)
+Each plugin also ships its own one-click installer:
 
-`install-questify.bat` installs Questify and nothing else. It finds or clones Vencord at `%USERPROFILE%\Vencord`, adds Questify with the compatibility patch, builds, injects, and restarts Discord. Pass `-VencordDir <path>` to use a different checkout, or `-NoInject` to skip injection.
+| Plugin | Installer |
+|---|---|
+| FakeDeafen | [![install.bat](https://img.shields.io/badge/install.bat-2ea44f?style=flat&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-fakedeafen/releases/download/installer/install.bat) |
+| Questify | [![install-questify.bat](https://img.shields.io/badge/install--questify.bat-2ea44f?style=flat&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/releases/download/installer/install-questify.bat) |
+| SoundboardToVoice | [![install.bat](https://img.shields.io/badge/install.bat-2ea44f?style=flat&logo=windows&logoColor=white)](https://github.com/achrafguemati/SoundboardToVoice/releases/download/installer/install.bat) |
+| ViewerStream | [![install.bat](https://img.shields.io/badge/install.bat-2ea44f?style=flat&logo=windows&logoColor=white)](https://github.com/achrafguemati/ViewerStream/releases/download/installer/install.bat) |
+
+The FakeDeafen, Questify and SoundboardToVoice installers use or clone Vencord at `%USERPROFILE%\Vencord` (override with `-VencordDir <path>`), copy the plugin into `src\userplugins`, apply any compatibility patch, rebuild, inject and restart Discord (`-NoInject` skips injection). The ViewerStream installer asks for your existing Vencord source folder and rebuilds without injecting.
 
 ## How to run (Windows)
 
