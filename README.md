@@ -10,6 +10,12 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 Click the button to download `install.bat`. You do not need to download a ZIP or extract anything.
 
+### Questify only
+
+[![Download install-questify.bat](https://img.shields.io/badge/Download-install--questify.bat-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/releases/download/installer/install-questify.bat)
+
+`install-questify.bat` installs Questify and nothing else. It finds or clones Vencord at `%USERPROFILE%\Vencord`, adds Questify with the compatibility patch, builds, injects, and restarts Discord. Pass `-VencordDir <path>` to use a different checkout, or `-NoInject` to skip injection.
+
 ## How to run (Windows)
 
 1. Click **Download install.bat** above.
@@ -17,7 +23,7 @@ Click the button to download `install.bat`. You do not need to download a ZIP or
 3. Confirm when it asks to close Discord. It downloads the pack and Vencord if needed, applies the Questify patch, builds, injects, and restarts Discord.
 4. Open **Discord Settings → Vencord → Plugins** and enable what you want.
 
-To install one plugin instead of all, open Command Prompt in the folder where you saved `install.bat` and run `install.bat questify` (also `fakeDeafen`, `soundboardToVoice`).
+To install one plugin instead of all, open Command Prompt in the folder where you saved `install.bat` and run `install.bat questify` (also `fakeDeafen`, `soundboardToVoice`). For Questify on its own there is a dedicated `install-questify.bat` download above.
 
 Requirements: Windows 10/11, Git, Node.js 18+, Discord stable. pnpm is enabled automatically through corepack.
 
@@ -128,6 +134,8 @@ The plugin's README documents how the audio path works and the remaining detecti
 
 ```
 install.bat                  one-click Windows installer (all plugins or one)
+install-questify.bat         one-click Windows installer for Questify only
+install-questify.ps1         Questify-only installer implementation
 plugins.json                 plugin manifest (repos, patches, built-ins, planned)
 tools/install-pack.ps1       installer implementation used by install.bat
 tools/sync-plugins.ps1       install/update userplugins, apply patches, build
