@@ -10,6 +10,11 @@
             "name": "questify",
             "repo": "https://github.com/EtorixDev/questify",
             "patch": "patches/questify-vencord-compat.patch"
+        },
+        {
+            "name": "soundboardToVoice",
+            "repo": "https://github.com/Nanda070/SoundboardToVoice",
+            "patch": "patches/soundboard-to-voice-compat.patch"
         }
     ],
     "builtin": [

@@ -1,6 +1,6 @@
 # Vencord Plugin Pack
 
-A small, reproducible toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus an automatically applied compatibility patch for [Questify](https://github.com/EtorixDev/questify).
+A small, reproducible toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus automatically applied compatibility patches for [Questify](https://github.com/EtorixDev/questify) and [SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice).
 
 Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Windows.
 
@@ -10,6 +10,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 |---|---|---|
 | FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) (based on hyyven) |
 | Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
+| SoundboardToVoice | userplugin | [Nanda070/SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice) |
 | FakeNitro | built-in | Vencord |
 | FakeProfileThemes | built-in | Vencord |
 | AlwaysTrust | built-in | Vencord |
@@ -18,6 +19,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 - **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, mic auto-mute that works outside voice channels, a right-click options menu, and a reconnect-safe voice-state patch.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
+- **SoundboardToVoice** — plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
 
@@ -38,7 +40,7 @@ cd ..
 
 ```powershell
 # 2. Install the userplugins from plugins.json and build Vencord
-#    (this also applies the Questify compatibility patch)
+#    (this also applies the Questify and SoundboardToVoice compatibility patches)
 .\tools\sync-plugins.ps1 -Build
 ```
 
@@ -84,6 +86,20 @@ cd Vencord\src\userplugins\questify
 git apply ..\..\..\..\patches\questify-vencord-compat.patch
 ```
 
+## SoundboardToVoice compatibility patch
+
+`patches/soundboard-to-voice-compat.patch` updates the plugin for the current Discord bundle (stable build 689480) and Vencord 1.15.22:
+
+1. `patches.ts` — `fetchDave` now calls a different minified helper; the patch matches the new signature so DAVE encryption is still loaded on the WebRTC engine.
+2. `patches.ts` — `canUseSoundboardEverywhere` is now defined as a standalone minified function instead of an inline method, so the Nitro-unlock patch targets the function body.
+
+The plugin also ships its own checker. Run it after a Discord update:
+
+```powershell
+cd Vencord\src\userplugins\soundboardToVoice
+node tools\check-patches.mjs
+```
+
 ## Project layout
 
 ```
@@ -100,6 +116,8 @@ Vencord/                     local Vencord checkout (gitignored)
 - **A plugin is missing from Discord** — run `.\tools\check-plugins.ps1`, then `.\tools\sync-plugins.ps1 -Build` and restart Discord. Make sure the plugin is enabled in Vencord settings.
 - **FakeDeafen button is missing** — enable "Show the FakeDeafen button" in its settings and restart Discord. The `Ctrl+Shift+Q` keybind works independently.
 - **Questify build errors after updating** — `sync-plugins.ps1 -Update` reapplies the patch; if the patch no longer applies, upstream changed and the patch needs updating.
+- **SoundboardToVoice: others cannot hear the sound** — enable "Force WebRTC" in its settings, restart Discord, then leave and rejoin the voice channel. Run `node tools\check-patches.mjs` inside `Vencord\src\userplugins\soundboardToVoice` to see whether a Discord update broke a patch.
+- **Voice sounds different or screen-share audio breaks** — SoundboardToVoice switches the desktop client from Discord's native voice engine to WebRTC. Disable "Force WebRTC" or the plugin and restart to return to the native engine.
 - **Discord updated and Vencord stopped loading** — rebuild and reinject: `.\tools\sync-plugins.ps1 -Build`, then `cd Vencord; pnpm inject`.
 - **`pnpm` is not recognized** — run `corepack enable` once, then retry.
 
@@ -111,6 +129,7 @@ Vencord/                     local Vencord checkout (gitignored)
 
 - Questify's auto-completion can modify how Quest progress is reported. Discord has warned users about this; only enable the automation you are comfortable with.
 - FakeDeafen and FakeNitro change what other users see (deafen state, Nitro perks). Use them at your own risk.
+- SoundboardToVoice sends sounds as your microphone audio and switches the desktop voice engine. Others hear the sound as you; server rules about soundboards still apply.
 - Vencord is a third-party modification; a Discord update can break plugins until the bundle is rebuilt.
 - This project is not affiliated with Discord, Vencord, or the plugin authors.
 
@@ -118,6 +137,7 @@ Vencord/                     local Vencord checkout (gitignored)
 
 - [Vencord](https://github.com/Vendicated/Vencord) — GPL-3.0.
 - [Questify](https://github.com/EtorixDev/questify) by EtorixDev — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
+- [SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice) by Nandak070 — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
 - [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven — original plugin; no license file upstream. The improved fork is at [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) and is fetched by the sync script, not redistributed here.
 
 This repository is licensed under GPL-3.0; see [LICENSE](LICENSE).
