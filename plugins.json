@@ -3,7 +3,7 @@
     "userplugins": [
         {
             "name": "fakeDeafen",
-            "repo": "https://github.com/hyyven/Vencord-FakeDeafen"
+            "repo": "https://github.com/achrafguemati/vencord-fakedeafen"
         },
         {
             "name": "questify",

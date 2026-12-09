@@ -8,7 +8,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 | Plugin | Type | Source |
 |---|---|---|
-| FakeDeafen | userplugin | [hyyven/Vencord-FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) |
+| FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) (based on hyyven) |
 | Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
 | FakeNitro | built-in | Vencord |
 | FakeProfileThemes | built-in | Vencord |
@@ -16,7 +16,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 | Experiments | built-in | Vencord |
 | MessageLogger | built-in | Vencord |
 
-- **FakeDeafen** — fake mute/deafen with a user-area button and `Ctrl+Shift+Q`.
+- **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, optional mic auto-mute, and a right-click options menu.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
@@ -101,6 +101,6 @@ git apply ..\..\..\..\patches\questify-vencord-compat.patch
 
 - [Vencord](https://github.com/Vendicated/Vencord) — GPL-3.0.
 - [Questify](https://github.com/EtorixDev/questify) by EtorixDev — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
-- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven — no license file upstream; it is fetched by the sync script and not redistributed here.
+- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven — original plugin; no license file upstream. The improved fork is at [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) and is fetched by the sync script, not redistributed here.
 
 This repository is licensed under GPL-3.0; see [LICENSE](LICENSE).
