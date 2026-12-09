@@ -19,7 +19,7 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 - **FakeDeafen** — fake mute/deafen with a user-area button, `Ctrl+Shift+Q`, mic auto-mute that works outside voice channels, a right-click options menu, and a reconnect-safe voice-state patch.
 - **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
-- **SoundboardToVoice** - plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. This version is updated for the current Discord build, removes synced usage tracking, caches decoded audio, and improves error handling. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
+- **SoundboardToVoice** - plays soundboard sounds through your microphone, so everyone in the call hears them without Nitro or the Use Soundboard permission. This version is updated for the current Discord build, removes synced usage tracking, caches decoded audio, hides the picker's Nitro padlocks and upsell banner, and improves error handling. On Discord Desktop it switches voice to the WebRTC engine; keep **Force WebRTC** on and restart after enabling.
 - **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
 - Built-ins ship with Vencord; just enable them.
 
@@ -92,8 +92,9 @@ The pack installs [achrafguemati/SoundboardToVoice](https://github.com/achrafgue
 
 1. `patches.ts` — `fetchDave` matches the current minified helper so DAVE encryption is still loaded on the WebRTC engine.
 2. `patches.ts` — `canUseSoundboardEverywhere` targets the new standalone minified function for the Nitro unlock.
-3. `index.ts` — no longer dispatches `SOUNDBOARD_TRACK_USAGE`, so played sounds are not added to Discord's synced "frequently used" data.
-4. `index.ts` — decoded audio is cached for instant replays; errors, audio cleanup, and conflict detection were tightened.
+3. `patches.ts` — UI patches remove per-server padlocks, the locked-sound count, and the picker's "join sounds with Nitro" banner.
+4. `index.ts` — no longer dispatches `SOUNDBOARD_TRACK_USAGE`, so played sounds are not added to Discord's synced "frequently used" data.
+5. `index.ts` — decoded audio is cached for instant replays; errors, audio cleanup, and conflict detection were tightened.
 
 The plugin ships its own checker. Run it after a Discord update:
 
