@@ -25,6 +25,12 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 Enable everything in **Discord Settings → Vencord → Plugins**, then restart Discord if a plugin asks for it.
 
+## One-click install (Windows)
+
+Double-click `install.bat` to install every plugin, or run `install.bat <plugin>` for a single one (for example `install.bat fakeDeafen`).
+
+The batch file clones Vencord next to the pack if needed, installs dependencies, applies the Questify patch, builds, closes Discord, injects Vencord, and restarts Discord. It needs Git and Node.js 18+; pnpm is enabled through corepack automatically.
+
 ## Quick start
 
 Requirements: Git, Node.js 18+, pnpm, Discord stable installed.
@@ -108,7 +114,9 @@ The plugin's README documents how the audio path works and the remaining detecti
 ## Project layout
 
 ```
+install.bat                  one-click Windows installer (all plugins or one)
 plugins.json                 plugin manifest (repos, patches, built-ins, planned)
+tools/install-pack.ps1       installer implementation used by install.bat
 tools/sync-plugins.ps1       install/update userplugins, apply patches, build
 tools/check-plugins.ps1      health report: installed / patched / built
 tools/add-plugin.ps1         add a plugin to the manifest and install it
