@@ -13,8 +13,7 @@
         },
         {
             "name": "soundboardToVoice",
-            "repo": "https://github.com/Nanda070/SoundboardToVoice",
-            "patch": "patches/soundboard-to-voice-compat.patch"
+            "repo": "https://github.com/achrafguemati/SoundboardToVoice"
         }
     ],
     "builtin": [
