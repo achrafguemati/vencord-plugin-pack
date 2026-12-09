@@ -1,6 +1,7 @@
 param(
     [switch]$Update,
     [string]$Only,
+    [string]$VencordDir = "",
     [switch]$Build
 )
 
@@ -8,7 +9,7 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content (Join-Path $root "plugins.json") -Raw | ConvertFrom-Json
-$vencord = Join-Path $root $manifest.vencordDir
+$vencord = if ($VencordDir) { $VencordDir } else { Join-Path $root $manifest.vencordDir }
 
 if (-not (Test-Path (Join-Path $vencord "package.json"))) {
     throw "Vencord was not found at '$vencord'. Clone it next to this repo or fix vencordDir in plugins.json."

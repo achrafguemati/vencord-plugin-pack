@@ -14,7 +14,8 @@ if errorlevel 1 (
 )
 for /d %%D in ("%BOOTSTRAP%\*") do (
     call "%%~fD\install.bat" %*
-    exit /b %errorlevel%
+    if errorlevel 1 exit /b 1
+    exit /b 0
 )
 echo.
 echo Could not find the downloaded files.

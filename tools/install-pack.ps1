@@ -77,10 +77,10 @@ if (-not (Test-Path (Join-Path $VencordDir "node_modules"))) {
 $sync = Join-Path $root "tools\sync-plugins.ps1"
 if ($Plugin) {
     Write-Host "Installing plugin '$Plugin' ..."
-    & $sync -Only $Plugin -Build
+    & $sync -Only $Plugin -Build -VencordDir $VencordDir
 } else {
     Write-Host "Installing all plugins in the pack ..."
-    & $sync -Build
+    & $sync -Build -VencordDir $VencordDir
 }
 
 if ($NoInject) {
