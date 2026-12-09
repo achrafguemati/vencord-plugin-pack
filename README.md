@@ -1,0 +1,106 @@
+# Vencord Plugin Pack
+
+A small toolkit for running a [Vencord](https://github.com/Vendicated/Vencord) source build with useful client plugins, plus a compatibility patch for [Questify](https://github.com/EtorixDev/questify).
+
+Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Windows.
+
+## Included plugins
+
+| Plugin | Type | Source |
+|---|---|---|
+| FakeDeafen | userplugin | [hyyven/Vencord-FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) |
+| Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
+| FakeNitro | built-in | Vencord |
+| FakeProfileThemes | built-in | Vencord |
+| AlwaysTrust | built-in | Vencord |
+| Experiments | built-in | Vencord |
+| MessageLogger | built-in | Vencord |
+
+- **FakeDeafen** — fake mute/deafen with a user-area button and `Ctrl+Shift+Q`.
+- **Questify** — auto-complete quests, hide quest UI, reorder/restyle quest tiles.
+- **FakeNitro** — unlocks Nitro-only emojis, stickers, themes, soundboard, and stream quality locally.
+- Built-ins ship with Vencord; just enable them.
+
+Enable everything in **Discord Settings → Vencord → Plugins**, then restart Discord if a plugin asks for it.
+
+## Quick start
+
+Requirements: Git, Node.js 18+, pnpm, Discord stable installed.
+
+```powershell
+# 1. Get Vencord next to this repo
+git clone https://github.com/Vendicated/Vencord.git
+
+# 2. Install dependencies and build
+cd Vencord
+corepack enable
+pnpm install
+pnpm build
+
+# 3. Close Discord, then inject Vencord
+pnpm inject
+```
+
+Then, from this repo's root:
+
+```powershell
+# 4. Install userplugins from plugins.json and rebuild
+.\tools\sync-plugins.ps1 -Build
+```
+
+Start Discord and enable the plugins. If your Vencord checkout lives somewhere else, edit `vencordDir` in `plugins.json`.
+
+## Tooling
+
+```powershell
+# Show what is installed / missing / built
+.\tools\check-plugins.ps1
+
+# Install anything missing from plugins.json, then rebuild
+.\tools\sync-plugins.ps1 -Build
+
+# Reinstall one plugin from upstream (overwrites local edits)
+.\tools\sync-plugins.ps1 -Only questify -Update -Build
+
+# Add a new plugin from GitHub (repo root, or -Subdir)
+.\tools\add-plugin.ps1 -Name myPlugin -Repo https://github.com/user/repo -Build
+```
+
+After a build, fully close and reopen Discord.
+
+## Questify compatibility patch
+
+`patches/questify-vencord-compat.patch` contains the four fixes needed to build Questify against Vencord 1.15.22:
+
+1. `components/shared.tsx` — Card variant `primary` → `normal` (this Vencord has no `primary`).
+2. `components/shared.tsx` — `SettingsColorPicker` accepts `disabled` and dims/blocks the picker (the bundled ColorPicker has no `disabled` prop).
+3. `settings/restartTracking.ts` — reads `restartNeeded` through a cast (missing from this Vencord's setting type).
+4. `utils/audio.ts` — removed the second argument to `findLazy` (this Vencord only accepts the predicate).
+
+Apply it from the plugin directory:
+
+```powershell
+cd Vencord\src\userplugins\questify
+git apply ..\..\..\..\patches\questify-vencord-compat.patch
+```
+
+`sync-plugins.ps1 -Update` overwrites local plugin files, so reapply the patch after updating Questify.
+
+## Planned
+
+- **fullSearch** — search beyond Discord's result cap, a local IndexedDB index of messages you have seen, and an optional AI "deep-think" panel over results (OpenAI-compatible endpoint).
+
+## Risks
+
+- Questify's auto-completion can modify how Quest progress is reported. Discord has warned users about this; only enable the automation you are comfortable with.
+- FakeDeafen and FakeNitro change what other users see (deafen state, Nitro perks). Use them at your own risk.
+- Vencord is a third-party modification; a Discord update can break plugins until the bundle is rebuilt.
+- This project is not affiliated with Discord, Vencord, or the plugin authors.
+
+## Credits and license
+
+- [Vencord](https://github.com/Vendicated/Vencord) — GPL-3.0.
+- [Questify](https://github.com/EtorixDev/questify) by EtorixDev — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
+- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven — no license file upstream; it is fetched by the sync script and not redistributed here.
+
+This repository is licensed under GPL-3.0; see [LICENSE](LICENSE).

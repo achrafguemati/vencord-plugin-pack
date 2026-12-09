@@ -1,0 +1,62 @@
+﻿diff --git a/components/shared.tsx b/components/shared.tsx
+index acb23ce..fa595fe 100644
+--- a/components/shared.tsx
++++ b/components/shared.tsx
+@@ -33,7 +33,7 @@ export function SettingsCard({ children }: { children: ReactNode; }): JSX.Elemen
+     React.useEffect(() => registerSettingsSearchTerms(id, terms), [id, terms]);
+ 
+     return (
+-        <Card variant="primary" className={q("setting")} hidden={hidden} style={{ display: hidden ? "none" : undefined, order: query.trim() ? score ?? 0 : undefined }}>
++        <Card variant="normal" className={q("setting")} hidden={hidden} style={{ display: hidden ? "none" : undefined, order: query.trim() ? score ?? 0 : undefined }}>
+             {children}
+         </Card>
+     );
+@@ -338,18 +338,20 @@ export interface SettingsColorPickerProps extends ColorPickerWithOnCloseProps {
+     className?: string | string[];
+     label?: ReactNode;
+     labelClassName?: string | string[];
++    disabled?: boolean;
+ }
+ 
+ export function SettingsColorPicker({
+     className,
+     label,
+     labelClassName,
++    disabled,
+     ...props
+ }: SettingsColorPickerProps): JSX.Element {
+     return (
+         <>
+-            {label != null && <SettingsParagraph className={withDimmedClass(labelClassName, !!props.disabled)}>{label}</SettingsParagraph>}
+-            <div className={q("settings-color-picker", className)}>
++            {label != null && <SettingsParagraph className={withDimmedClass(labelClassName, !!disabled)}>{label}</SettingsParagraph>}
++            <div className={q("settings-color-picker", className)} style={disabled ? { opacity: 0.5, pointerEvents: "none" } : undefined}>
+                 <ColorPickerWithOnClose {...props} />
+             </div>
+         </>
+diff --git a/settings/restartTracking.ts b/settings/restartTracking.ts
+index 45c294f..87e65ed 100644
+--- a/settings/restartTracking.ts
++++ b/settings/restartTracking.ts
+@@ -21,7 +21,7 @@ const restartListenerCleanups: (() => void)[] = [];
+ 
+ function getRestartSettingPaths(settings: RestartTrackingSettings): string[] {
+     return Object.entries(settings.def)
+-        .filter(([, definition]) => definition.restartNeeded)
++        .filter(([, definition]) => (definition as { restartNeeded?: boolean }).restartNeeded)
+         .map(([key]) => `plugins.${settings.pluginName}.${key}`);
+ }
+ 
+diff --git a/utils/audio.ts b/utils/audio.ts
+index 2454583..08e1b25 100644
+--- a/utils/audio.ts
++++ b/utils/audio.ts
+@@ -8,7 +8,7 @@ import { Settings } from "@api/Settings";
+ import { findByCodeLazy, findLazy } from "@webpack";
+ 
+ const AudioPlayerConstructor = findByCodeLazy("sound has no duration");
+-const findDefaultSounds = findLazy(module => module.resolve && module.id && module.keys().some(key => key.endsWith(".mp3")), false);
++const findDefaultSounds = findLazy(module => module.resolve && module.id && module.keys().some(key => key.endsWith(".mp3")));
+ 
+ let defaultSounds: string[] | null = null;
+ 

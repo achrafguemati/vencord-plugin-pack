@@ -1,0 +1,26 @@
+{
+    "vencordDir": "Vencord",
+    "userplugins": [
+        {
+            "name": "fakeDeafen",
+            "repo": "https://github.com/hyyven/Vencord-FakeDeafen"
+        },
+        {
+            "name": "questify",
+            "repo": "https://github.com/EtorixDev/questify"
+        }
+    ],
+    "builtin": [
+        "FakeNitro",
+        "FakeProfileThemes",
+        "AlwaysTrust",
+        "Experiments",
+        "MessageLogger"
+    ],
+    "planned": [
+        {
+            "name": "fullSearch",
+            "description": "Search past Discord's result cap, local deep index, optional AI deep-think"
+        }
+    ]
+}
