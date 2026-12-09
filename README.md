@@ -4,13 +4,30 @@ A small, reproducible toolkit for running a [Vencord](https://github.com/Vendica
 
 Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Windows.
 
+## Download
+
+[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/archive/HEAD.zip)
+
+Click the button, extract the ZIP anywhere, then run `install.bat`.
+
+## How to run (Windows)
+
+1. Download and extract the ZIP.
+2. Double-click `install.bat` to install every plugin. For one plugin, open a terminal in the folder and run `install.bat questify` (also `fakeDeafen`, `soundboardToVoice`). It clones Vencord next to the pack if needed and applies the Questify patch automatically.
+3. Confirm when it asks to close Discord. It builds, injects Vencord, and restarts Discord.
+4. Open **Discord Settings → Vencord → Plugins** and enable what you want.
+
+Requirements: Windows 10/11, Git, Node.js 18+, Discord stable. pnpm is enabled automatically through corepack.
+
+Advanced: add `-NoInject` to skip injection, or `-VencordDir <path>` to use an existing Vencord checkout.
+
 ## Included plugins
 
 | Plugin | Type | Source |
 |---|---|---|
-| FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) (based on hyyven) |
+| FakeDeafen | userplugin | [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) |
 | Questify | userplugin | [EtorixDev/questify](https://github.com/EtorixDev/questify) |
-| SoundboardToVoice | userplugin | [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) (based on Nanda070) |
+| SoundboardToVoice | userplugin | [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) |
 | FakeNitro | built-in | Vencord |
 | FakeProfileThemes | built-in | Vencord |
 | AlwaysTrust | built-in | Vencord |
@@ -24,12 +41,6 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 - Built-ins ship with Vencord; just enable them.
 
 Enable everything in **Discord Settings → Vencord → Plugins**, then restart Discord if a plugin asks for it.
-
-## One-click install (Windows)
-
-Double-click `install.bat` to install every plugin, or run `install.bat <plugin>` for a single one (for example `install.bat fakeDeafen`).
-
-The batch file clones Vencord next to the pack if needed, installs dependencies, applies the Questify patch, builds, closes Discord, injects Vencord, and restarts Discord. It needs Git and Node.js 18+; pnpm is enabled through corepack automatically.
 
 ## Quick start
 
@@ -94,7 +105,7 @@ git apply ..\..\..\..\patches\questify-vencord-compat.patch
 
 ## SoundboardToVoice
 
-The pack installs [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice), a standalone version of Nandak070's plugin. It contains the current Discord compatibility fixes, so no patch is applied on install:
+The pack installs [achrafguemati/SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice), a standalone plugin. It contains the current Discord compatibility fixes, so no patch is applied on install:
 
 1. `patches.ts` — `fetchDave` matches the current minified helper so DAVE encryption is still loaded on the WebRTC engine.
 2. `patches.ts` — `canUseSoundboardEverywhere` targets the new standalone minified function for the Nitro unlock.
@@ -150,7 +161,7 @@ Vencord/                     local Vencord checkout (gitignored)
 
 - [Vencord](https://github.com/Vendicated/Vencord) — GPL-3.0.
 - [Questify](https://github.com/EtorixDev/questify) by EtorixDev — GPL-3.0-or-later. The compatibility patch is a derivative and is distributed under the same license.
-- [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) — based on [Nanda070/SoundboardToVoice](https://github.com/Nanda070/SoundboardToVoice) by Nandak070 — GPL-3.0-or-later.
-- [FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen) by hyyven - original plugin; no license file upstream. The improved version is at [achrafguemati/vencord-fakedeafen](https://github.com/achrafguemati/vencord-fakedeafen) and is fetched by the sync script, not redistributed here.
+- [SoundboardToVoice](https://github.com/achrafguemati/SoundboardToVoice) — GPL-3.0-or-later.
+- [FakeDeafen](https://github.com/achrafguemati/vencord-fakedeafen).
 
 This repository is licensed under GPL-3.0; see [LICENSE](LICENSE).
