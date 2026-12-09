@@ -37,13 +37,19 @@ if (-not (Get-Command pnpm -ErrorAction SilentlyContinue)) {
 }
 
 function Invoke-Pnpm([string[]]$PnpmArgs) {
-    if ($script:UseCorepack) {
-        & corepack pnpm @PnpmArgs
-    } else {
-        & pnpm @PnpmArgs
-    }
-    if ($LASTEXITCODE -ne 0) {
-        Fail "pnpm $($PnpmArgs -join ' ') failed with exit code $LASTEXITCODE"
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        if ($script:UseCorepack) {
+            & corepack pnpm @PnpmArgs
+        } else {
+            & pnpm @PnpmArgs
+        }
+        if ($LASTEXITCODE -ne 0) {
+            Fail "pnpm $($PnpmArgs -join ' ') failed with exit code $LASTEXITCODE"
+        }
+    } finally {
+        $ErrorActionPreference = $previous
     }
 }
 
@@ -75,9 +81,6 @@ if ($Plugin) {
 } else {
     Write-Host "Installing all plugins in the pack ..."
     & $sync -Build
-}
-if ($LASTEXITCODE -ne 0) {
-    Fail "Plugin installation failed."
 }
 
 if ($NoInject) {

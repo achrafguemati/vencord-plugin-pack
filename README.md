@@ -6,16 +6,18 @@ Tested with Vencord **v1.15.22** (commit `d2ca11f5`) on Discord **stable**, Wind
 
 ## Download
 
-[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/archive/HEAD.zip)
+[![Download install.bat](https://img.shields.io/badge/Download-install.bat-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-plugin-pack/releases/download/installer/install.bat)
 
-Click the button, extract the ZIP anywhere, then run `install.bat`.
+Click the button to download `install.bat`. You do not need to download a ZIP or extract anything.
 
 ## How to run (Windows)
 
-1. Download and extract the ZIP.
-2. Double-click `install.bat` to install every plugin. For one plugin, open a terminal in the folder and run `install.bat questify` (also `fakeDeafen`, `soundboardToVoice`). It clones Vencord next to the pack if needed and applies the Questify patch automatically.
-3. Confirm when it asks to close Discord. It builds, injects Vencord, and restarts Discord.
+1. Click **Download install.bat** above.
+2. Double-click the downloaded file. If Windows SmartScreen appears, choose **More info → Run anyway**.
+3. Confirm when it asks to close Discord. It downloads the pack and Vencord if needed, applies the Questify patch, builds, injects, and restarts Discord.
 4. Open **Discord Settings → Vencord → Plugins** and enable what you want.
+
+To install one plugin instead of all, open Command Prompt in the folder where you saved `install.bat` and run `install.bat questify` (also `fakeDeafen`, `soundboardToVoice`).
 
 Requirements: Windows 10/11, Git, Node.js 18+, Discord stable. pnpm is enabled automatically through corepack.
 

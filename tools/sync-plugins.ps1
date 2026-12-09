@@ -105,10 +105,13 @@ foreach ($plugin in $selected) {
 if ($Build) {
     Write-Host "[build] pnpm build --dev"
     Push-Location $vencord
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     try {
-        pnpm build --dev 2>&1 | ForEach-Object { Write-Host $_ }
+        pnpm build --dev
         if ($LASTEXITCODE -ne 0) { throw "Build failed" }
     } finally {
+        $ErrorActionPreference = $previous
         Pop-Location
     }
     Write-Host "[build] restart Discord to load the new bundle"
